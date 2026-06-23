@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小红书知识付费 × 百万富翁快车道 — 全景诊断报告</title>
+<script>
+(function(){
+  var t = localStorage.getItem('theme');
+  if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+</script>
+<style>
+  :root {
+    --ivory:    #FAF9F5;
+    --slate:    #141413;
+    --clay:     #D97757;
+    --oat:      #E3DACC;
+    --olive:    #788C5D;
+    --rust:     #B04A3F;
+    --amber:    #C78D3A;
+    --gray-100: #F0EEE6;
+    --gray-300: #D1CFC5;
+    --gray-500: #87867F;
+    --gray-700: #3D3D3A;
+    --white:    #FFFFFF;
+
+    --serif: ui-serif, Georgia, 'Noto Serif SC', 'Source Han Serif SC', serif;
+    --sans:  system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --mono:  ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+
+    --radius-panel: 12px;
+    --border: 1.5px solid var(--gray-300);
+    --shadow: 0 1px 3px rgba(20,20,19,0.04);
+  }
+
+  html.dark {
+    --ivory:    #1B1B19;
+    --slate:    #F0EEE6;
+    --clay:     #E8926A;
+    --oat:      #4A4840;
+    --olive:    #9CB87A;
+    --rust:     #D97757;
+    --amber:    #E0A355;
+    --gray-100: #2A2925;
+    --gray-300: #4A4840;
+    --gray-500: #8C8A82;
+    --gray-700: #C8C6BE;
+    --white:    #242320;
+    --border:   1.5px solid var(--gray-300);
+    --shadow:   0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ivory);
+    color: var(--gray-700);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding: 48px 24px 120px;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ── theme toggle ── */
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 100;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: var(--border);
+    background: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s;
+  }
+  .theme-toggle:hover { transform: scale(1.08); }
+
+  /* ── header ── */
+  header {
+    margin-bottom: 48px;
+    padding-right: 56px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.15;
+    color: var(--slate);
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+  .byline {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 20px;
+  }
+  .tldr-box {
+    background: var(--gray-100);
+    border: var(--border);
+    border-left: 3px solid var(--clay);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 14.5px;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .tldr-box strong { color: var(--slate); }
+
+  /* ── sections ── */
+  section { margin-bottom: 56px; }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    color: var(--slate);
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: 24px;
+  }
+  hr { border: none; border-top: 1px solid var(--gray-300); margin: 0 0 28px; }
+
+  /* ── score overview cards ── */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 780px) { .score-grid { grid-template-columns: repeat(2, 1fr); } }
+  .score-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    padding: 18px;
+    text-align: center;
+  }
+  .score-card.pass   { border-top: 3px solid var(--olive); }
+  .score-card.warn   { border-top: 3px solid var(--amber); }
+  .score-card.fail   { border-top: 3px solid var(--rust); }
+  .score-emoji { font-size: 28px; margin-bottom: 6px; }
+  .score-title { font-size: 13px; font-weight: 600; color: var(--slate); }
+  .score-sub   { font-size: 12px; color: var(--gray-500); margin-top: 3px; }
+
+  /* ── detailed cards ── */
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .detail-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    padding: 24px 26px;
+  }
+  .detail-card .card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .detail-card .card-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .badge-pass { background: rgba(120,140,93,0.15); color: var(--olive); }
+  .badge-warn { background: rgba(200,140,50,0.15); color: var(--amber); }
+  .badge-fail { background: rgba(176,74,63,0.15); color: var(--rust); }
+  .detail-card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--slate);
+  }
+  .detail-card .card-body {
+    font-size: 14px;
+    color: var(--gray-700);
+    line-height: 1.7;
+  }
+  .detail-card .card-body p { margin-bottom: 10px; }
+  .detail-card .card-body p:last-child { margin-bottom: 0; }
+  .detail-card .card-body strong { color: var(--slate); }
+
+  /* ── two-column ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── formula panel ── */
+  .formula-panel {
+    background: var(--gray-100);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    padding: 28px 28px 22px;
+    margin-bottom: 28px;
+  }
+  .formula {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--slate);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .formula-sub {
+    font-size: 13px;
+    color: var(--gray-500);
+    text-align: center;
+  }
+
+  /* ── variable cards ── */
+  .var-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 600px) { .var-grid { grid-template-columns: 1fr; } }
+  .var-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    padding: 20px 22px;
+  }
+  .var-card .var-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+  }
+  .var-card h4 {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--slate);
+    margin-bottom: 8px;
+  }
+  .var-card p {
+    font-size: 13.5px;
+    color: var(--gray-700);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .var-card .var-bar {
+    height: 6px;
+    background: var(--gray-100);
+    border-radius: 3px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .var-card .var-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .fill-olive { background: var(--olive); }
+  .fill-clay  { background: var(--clay); }
+  .fill-amber { background: var(--amber); }
+
+  /* ── upgrade path ── */
+  .upgrade-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .upgrade-step {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .upgrade-step .step-level {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .upgrade-step .step-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .upgrade-arrow {
+    font-size: 20px;
+    color: var(--clay);
+  }
+
+  /* ── matrix table ── */
+  .matrix-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .matrix-table thead th {
+    background: var(--gray-100);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-500);
+    padding: 11px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--gray-300);
+  }
+  .matrix-table thead th:first-child {
+    text-align: left;
+  }
+  .matrix-table tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 13.5px;
+    text-align: center;
+    color: var(--gray-700);
+  }
+  .matrix-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--slate);
+    text-align: left;
+  }
+  .matrix-table tbody tr:last-child td { border-bottom: none; }
+  .matrix-table .highlight-cell {
+    background: rgba(120,140,93,0.08);
+    font-weight: 600;
+    color: var(--slate);
+  }
+
+  /* ── target summary ── */
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 640px) { .target-grid { grid-template-columns: 1fr; } }
+  .target-card {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    padding: 22px;
+    text-align: center;
+  }
+  .target-num {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--slate);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .target-label {
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* ── step list ── */
+  .step-list {
+    list-style: none;
+    padding: 0;
+  }
+  .step-list li {
+    position: relative;
+    padding: 8px 0 8px 28px;
+    font-size: 14px;
+    color: var(--gray-700);
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .step-list li:last-child { border-bottom: none; }
+  .step-list li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--clay);
+  }
+  .step-list li .step-key {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate);
+    margin-right: 8px;
+  }
+
+  /* ── week table ── */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 780px) { .week-grid { grid-template-columns: repeat(2, 1fr); } }
+  .week-cell {
+    background: var(--white);
+    border: var(--border);
+    border-radius: var(--radius-panel);
+    padding: 14px;
+  }
+  .week-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+  .week-goal {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 4px;
+  }
+  .week-act {
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.45;
+  }
+
+  /* ── milestones ── */
+  .mile-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .mile-row:last-child { border-bottom: none; }
+  .mile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .mile-target {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--slate);
+    flex: 1;
+  }
+  .mile-reward {
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* ── conclusion box ── */
+  .conclusion-box {
+    background: var(--oat);
+    border-radius: var(--radius-panel);
+    padding: 24px 28px;
+    text-align: center;
+  }
+  .conclusion-box h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .conclusion-box .big-quote {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--slate);
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .conclusion-box .quote-src {
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* ── inline indicators ── */
+  .indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .ind-pass { background: var(--olive); }
+  .ind-warn { background: var(--amber); }
+  .ind-fail { background: var(--rust); }
+
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="
+var h=document.documentElement;
+h.classList.toggle('dark');
+localStorage.setItem('theme', h.classList.contains('dark')?'dark':'light');
+" title="Toggle theme" aria-label="Toggle dark mode">☀</button>
+
+<div class="page">
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="eyebrow">Millionaire Fastlane Diagnostic Report</div>
+  <h1>小红书知识付费<br>× 百万富翁快车道全景诊断</h1>
+  <div class="byline">基于 MJ·德马科《百万富翁快车道》45章+2附录 · 2026年6月22日 · 洛基</div>
+  <div class="tldr-box">
+    <strong>TL;DR</strong>&ensp;你的小红书知识付费业务在快车道上，但被<strong>控制戒律</strong>卡住了。需求、规模两条根基扎实，内容系统达到B+级摇钱树种苗。核心瓶颈：<strong>你是搭便车者而非司机</strong>&nbsp;—&nbsp;小红书平台掌握所有开关。第一步是建私域夺回控制权，第二步是杂交升级到A-级计算机系统，第三步放大到月入¥12.5万、资产¥1000万的财务自由终点。
+  </div>
+</header>
+
+<!-- ═══════════ 1. 5 COMMANDMENTS ═══════════ -->
+<section>
+  <h2>一、五条快车道戒律诊断</h2>
+  <div class="section-desc">德马科定义：必须同时满足全部5条戒律，生意才能被称为「快车道」。</div>
+
+  <div class="score-grid">
+    <div class="score-card pass"><div class="score-emoji">✅</div><div class="score-title">需求戒律</div><div class="score-sub">通过</div></div>
+    <div class="score-card warn"><div class="score-emoji">⚠️</div><div class="score-title">进入戒律</div><div class="score-sub">勉强通过</div></div>
+    <div class="score-card fail"><div class="score-emoji">❌</div><div class="score-title">控制戒律</div><div class="score-sub">不通过 — 最大问题</div></div>
+    <div class="score-card pass"><div class="score-emoji">✅</div><div class="score-title">规模戒律</div><div class="score-sub">通过</div></div>
+    <div class="score-card warn"><div class="score-emoji">⚠️</div><div class="score-title">时间戒律</div><div class="score-sub">部分通过</div></div>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-card">
+      <div class="card-head">
+        <span class="card-badge badge-pass">Pass</span>
+        <h3>① 需求戒律 — 「解决外部需求，不追金钱」</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>你的情况：效率工具、财务自由、AI技术</strong> — 全是真实的外部市场需求。满足「帮助百万人」条件中的至少3项：受教育、简化生活、给予梦想。根基扎实，沙上建屋的风险不存在。</p>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="card-head">
+        <span class="card-badge badge-warn">Marginal</span>
+        <h3>② 进入戒律 — 「壁垒越低，致富效果越弱」</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>两面性很强。</strong>有利面：高质量系统课程需要真才实学，信任和个人品牌需要时间积累。不利面：账号零门槛，知识付费已是红海。</p>
+        <p><strong>德马科警告：</strong>「如果一个人能在一天内开始你在做的生意，很可能违反了进入戒律。」你的竞争壁垒 = 专业深度 + 个人品牌信任 + 内容质量，这三样需要持续加高。</p>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="card-head">
+        <span class="card-badge badge-fail">Fail — Critical</span>
+        <h3>③ 控制戒律 — 「别人可以摁开关摧毁你，你就没有控制权」</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>这是你最需要正视的红灯。</strong>你在小红书上做的每件事 — 流量获取、内容展示、交易闭环、客户触达 — 全部由平台控制。算法调整 = 流量腰斩，政策变更 = 变现受限，账号封禁 = 收入归零。</p>
+        <p><strong>就像德马科被谷歌关掉AdSense后8天零收入一样，</strong>平台可以「摁开关」。这是结构性风险，不是战术问题。你是搭便车者，不是司机。</p>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="card-head">
+        <span class="card-badge badge-pass">Pass</span>
+        <h3>④ 规模戒律 — 「在能打出全垒打的赛场比赛」</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>数字产品天然适合规模。</strong>边际成本接近零，小红书亿级用户池，内容系统属于B+级摇钱树种苗。德马科本人就是用写书这个「内容系统」走通的快车道 — 投入1000小时，卖出10万本。</p>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="card-head">
+        <span class="card-badge badge-warn">Partial</span>
+        <h3>⑤ 时间戒律 — 「无法脱身的生意只是工作」</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>走在正确方向但还没完全脱钩。</strong>内容系统种下去了，但高度依赖持续产出新内容。社群运营、答疑仍是时间投入。你需要问自己：「如果去旅行一个月不发内容不回复，收入还会来吗？」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 2. WEALTH FORMULA ═══════════ -->
+<section>
+  <h2>二、快车道财富公式拆解</h2>
+  <div class="section-desc">德马科公式：财富 = 净利润（销售数量 × 利润率）+ 资产价值（净利润 × 行业乘数）</div>
+
+  <div class="formula-panel">
+    <div class="formula">财富 = 净利润 + 资产价值</div>
+    <div class="formula-sub">净利润 = 销售数量 × 利润率 &emsp;|&emsp; 资产价值 = 净利润 × 行业乘数</div>
+  </div>
+
+  <div class="var-grid">
+    <div class="var-card">
+      <div class="var-num">变量 1</div>
+      <h4>销售数量（规模）</h4>
+      <p>最大未释放变量。不是粉丝不够多，是<strong>转化漏斗没有优化 + 私域没有建立</strong>。每提升1%转化率，收入非线性而是指数级增长。</p>
+      <div class="var-bar"><div class="var-fill fill-clay" style="width:60%"></div></div>
+    </div>
+    <div class="var-card">
+      <div class="var-num">变量 2</div>
+      <h4>利润率（等级）</h4>
+      <p>数字产品天然高利润率 —<strong> 80-95%</strong>（扣除平台抽成后）。远超传统生意（餐饮15-20%）。这个变量你已经很好了。</p>
+      <div class="var-bar"><div class="var-fill fill-olive" style="width:90%"></div></div>
+    </div>
+    <div class="var-card">
+      <div class="var-num">变量 3</div>
+      <h4>行业乘数</h4>
+      <p>互联网/内容赛道乘数约 <strong>3-5倍</strong>。年净利¥50万 → 资产价值¥200万。但只在你<strong>拥有资产</strong>时才生效 — 没有独立品牌和客户资产则接近0。</p>
+      <div class="var-bar"><div class="var-fill fill-amber" style="width:35%"></div></div>
+    </div>
+    <div class="var-card">
+      <div class="var-num">变量 4</div>
+      <h4>转化率</h4>
+      <p><strong>完全可控。</strong>标题、封面、内容钩子、课程落地页、价格锚定 — 每一步都可以A/B测试。德马科提3%转化率就增加¥4.3万/月。</p>
+      <div class="var-bar"><div class="var-fill fill-clay" style="width:45%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 3. MONEY TREE ═══════════ -->
+<section>
+  <h2>三、摇钱树诊断</h2>
+  <div class="section-desc">5种种苗按被动等级排序：租赁(A) > 计算机(A-) > 内容(B+) > 分销(B) > 人力(C)</div>
+
+  <div class="upgrade-steps">
+    <div class="upgrade-step">
+      <div class="step-level">B+ · 当前位置</div>
+      <div class="step-name">内容系统</div>
+      <div style="font-size:12px;color:var(--gray-500);margin-top:4px">课程·笔记·视频</div>
+    </div>
+    <div class="upgrade-arrow">→</div>
+    <div class="upgrade-step">
+      <div class="step-level">A- · 阶段2目标</div>
+      <div class="step-name">杂交系统</div>
+      <div style="font-size:12px;color:var(--gray-500);margin-top:4px">内容+计算机</div>
+    </div>
+    <div class="upgrade-arrow">→</div>
+    <div class="upgrade-step">
+      <div class="step-level">A · 终极形态</div>
+      <div class="step-name">被动帝国</div>
+      <div style="font-size:12px;color:var(--gray-500);margin-top:4px">SaaS+IP授权</div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <h3 style="margin-bottom:12px">杂交升级路径</h3>
+    <div class="card-body">
+      <p><strong>当前：</strong>录课卖课，持续发笔记 → B+级</p>
+      <p><strong>下一步：</strong>把课程搬到自有平台（小程序/独立站），搭建自动化交付+会员系统 → B+ → A-</p>
+      <p><strong>终极形态：</strong>效率工具知识体系打包成SaaS工具/模板库/自动化工作流，按月订阅 → A- → 接近A</p>
+      <p style="margin-top:8px;color:var(--clay);font-weight:600">关键洞察：你关注效率工具和AI技术 — 这天然是「计算机系统」的入口。从卖知识升级到卖工具，是从B+跳到A-的关键一跃。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 4. LAW OF EFFECTION ═══════════ -->
+<section>
+  <h2>四、影响力定律：规模 × 等级矩阵</h2>
+  <div class="section-desc">「影响百万人 = 赚到百万美元。」你的落点：5万粉 × 2%转化 × ¥199 = 年入¥19.9万</div>
+
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>等级低 (¥9.9)</th>
+        <th>等级中 (¥99)</th>
+        <th>等级高 (¥999)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>规模大 (100万)</td>
+        <td>¥990万</td>
+        <td>¥9900万</td>
+        <td style="font-weight:700;color:var(--slate)">¥9.99亿 ★</td>
+      </tr>
+      <tr>
+        <td>规模中 (10万)</td>
+        <td>¥99万</td>
+        <td class="highlight-cell">¥990万</td>
+        <td>¥9990万</td>
+      </tr>
+      <tr>
+        <td>规模小 (1万)</td>
+        <td>¥9.9万</td>
+        <td>¥99万</td>
+        <td>¥999万</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="two-col">
+    <div class="var-card">
+      <h4>扩规模路径</h4>
+      <p>5万→50万粉，转化2%→3%<br><strong>15,000人 × ¥199 = ¥298万</strong></p>
+    </div>
+    <div class="var-card">
+      <h4>提等级路径</h4>
+      <p>客单价¥199→¥999<br><strong>1,000人 × ¥999 = ¥99.9万</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 5. DESTINATION ═══════════ -->
+<section>
+  <h2>五、终点目标设定</h2>
+  <div class="section-desc">德马科4步法：定义生活 → 计算净成本 → 设双目标 → 实现路径（假设上海月开支¥2.5万）</div>
+
+  <div class="target-grid">
+    <div class="target-card">
+      <div class="target-num">¥12.5万</div>
+      <div class="target-label">月净利润目标<br>商业系统目标</div>
+    </div>
+    <div class="target-card">
+      <div class="target-num">¥150万</div>
+      <div class="target-label">年净利润<br>×4倍乘数=600万资产</div>
+    </div>
+    <div class="target-card">
+      <div class="target-num">¥1000万</div>
+      <div class="target-label">金钱系统目标<br>5%年化=月被动¥4.17万</div>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <h3 style="margin-bottom:10px">实现路径</h3>
+    <div class="card-body" style="text-align:center;font-family:var(--serif);font-size:17px;color:var(--slate)">
+      小红书业务月入¥12.5万 → 年利润¥150万 → 资产¥600万 →<br>
+      2年经营+储蓄 → ¥1000万资产 → 5%年化月被动¥4.17万 > 月开支¥2.5万 → <strong>财务自由 ✓</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 6. STRATEGY PANORAMA ═══════════ -->
+<section>
+  <h2>六、策略全景：客户·合伙人·竞争</h2>
+
+  <div class="detail-grid">
+    <div class="detail-card">
+      <h3 style="margin-bottom:8px">🎯 客户策略 — 「把投诉当金矿」</h3>
+      <div class="card-body">
+        <p><strong>4类客户抱怨分类：</strong></p>
+        <p>① 改变性抱怨 → 产品优化方向（如「课程太长了」）<br>
+        ② 结果性抱怨 → 服务升级信号（如「买了课还是不会」）<br>
+        ③ 价值性抱怨 → 定价锚点（如「太贵了」= 感知价值不够）<br>
+        ④ 环境性抱怨 → 品牌建设素材（收集100个真实问题 = 100个产品灵感）</p>
+        <p><strong>超越期望服务：</strong>回应时间、个性化、预期管理、惊喜元素 — 一个被惊喜的学员 = 10个免费推广员。</p>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <h3 style="margin-bottom:8px">🤝 合伙人策略 — 「先验证后信任」</h3>
+      <div class="card-body">
+        <p><strong>合伙5问：</strong>他带来什么？价值观一致吗？能同甘共苦吗？他退出后业务会怎样？分手条款写好了吗？</p>
+        <p><strong>核心原则：</strong>先用项目合作验证6个月，再谈合伙。大部分「想合伙」的人只是想「搭便车」— 让他们先证明自己能独立创造价值。找人补短板（技术/运营），别找同质化的人。</p>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <h3 style="margin-bottom:8px">⚔️ 竞争策略 — 「95/5法则」</h3>
+      <div class="card-body">
+        <p><strong>95%精力专注自己</strong> — 做更好的内容、更深的专业度、更强的品牌。盯着对手看浪费的是你自己的时间。</p>
+        <p><strong>5%精力利用对手弱点</strong> — 对手的学员在吐槽什么？对手没覆盖的细分领域在哪？对手的交付短板是什么？填上那个缺口。</p>
+        <p><strong>成为救星：</strong>不是比对手更好，而是<b>成为别人不可替代的那个</b> — 让人提起「效率工具实战派」就想到你。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 7. BRAND ═══════════ -->
+<section>
+  <h2>七、品牌策略：USP 6步法</h2>
+  <div class="section-desc">德马科：「品牌是商品化的最佳防御。」</div>
+
+  <div class="detail-card">
+    <div class="card-body">
+      <table style="width:100%;border-collapse:collapse">
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:10px 8px;font-weight:600;color:var(--slate);white-space:nowrap">① 发掘优点</td>
+          <td style="padding:10px 8px;color:var(--gray-700)">效率工具的真实深度使用经验（不是搬运，是真用过的）</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:10px 8px;font-weight:600;color:var(--slate);white-space:nowrap">② 独一无二</td>
+          <td style="padding:10px 8px;color:var(--gray-700)">「AI+效率工具+财务自由」三角交叉定位</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:10px 8px;font-weight:600;color:var(--slate);white-space:nowrap">③ 具体证据</td>
+          <td style="padding:10px 8px;color:var(--gray-700)">展示实际工作流、真实数据、工具对比测试</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:10px 8px;font-weight:600;color:var(--slate);white-space:nowrap">④ 一句话</td>
+          <td style="padding:10px 8px;color:var(--gray-700)"><strong>「我用AI工具帮自己月入X万，教你做一样的事」</strong></td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:10px 8px;font-weight:600;color:var(--slate);white-space:nowrap">⑤ 全渠道</td>
+          <td style="padding:10px 8px;color:var(--gray-700)">每条笔记简介、每个课程落地页、每个视频开头</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 8px;font-weight:600;color:var(--slate);white-space:nowrap">⑥ 说到做到</td>
+          <td style="padding:10px 8px;color:var(--gray-700)">说了「实战派」就别发泛泛而谈的鸡汤</td>
+        </tr>
+      </table>
+
+      <p style="margin-top:16px"><strong>特点→好处翻译：</strong></p>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px">
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:8px;font-size:13px;color:var(--rust);min-width:180px">❌ 特点营销（别这么写）</td>
+          <td style="padding:8px;font-size:13px;color:var(--olive)">✅ 好处营销（这么写）</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:8px 8px;font-size:13px">「我是效率工具博主」</td>
+          <td style="padding:8px;font-size:13px">「我帮你每天省2小时」</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--gray-100)">
+          <td style="padding:8px;font-size:13px">「这门课有20节课」</td>
+          <td style="padding:8px;font-size:13px">「20节课后你的工作流全自动化」</td>
+        </tr>
+        <tr>
+          <td style="padding:8px;font-size:13px">「知识付费变现课程」</td>
+          <td style="padding:8px;font-size:13px">「把你已经会的技能变成月入过万的系统」</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 8. FASTLANE 20 ═══════════ -->
+<section>
+  <h2>八、FASTLANE SUPERCHARGER 20步定制</h2>
+  <div class="section-desc">德马科全书浓缩为20个首字母步骤，逐条定制到你的业务。</div>
+
+  <div class="detail-card">
+    <ul class="step-list">
+      <li><span class="step-key">F 公式</span>财富是公式不是运气 — 把净利润=规模×等级贴桌上，每天问自己「今天哪个变量动了？」</li>
+      <li><span class="step-key">A 认同</span>承认缓慢致富是骗局 — 你已经认同了，注意别跳到人行道（赚了钱就花掉）</li>
+      <li><span class="step-key">S 弃旧</span>放弃消费者身份 — 下一步：让平台需要你，而不只是你需要平台</li>
+      <li><span class="step-key">T 时间</span>时间是最宝贵资产 — 如果80%时间在写笔记，只有20%在建系统，比例反过来</li>
+      <li><span class="step-key">L 杠杆</span>用可控无限变量 — 先拧转化率这个螺丝，成本最低、见效最快</li>
+      <li><span class="step-key">A 资产</span>让生意产生可估值资产 — 课程收入是「收入」，品牌+私域+IP是「资产」</li>
+      <li><span class="step-key">N 数字</span>确定目标，开经纪账户 — 月¥12.5万，年¥150万，资产¥1000万。把利润20%自动转入</li>
+      <li><span class="step-key">E 影响力</span>影响百万人赚百万 — 每条内容问自己：这条能帮多少人？不是「这条能获多少赞」</li>
+      <li><span class="step-key">S 导向</span>用WCCA/WADM做决策 — 每件事问：最坏情况是什么？概率多大？能承受吗？</li>
+      <li><span class="step-key">U 脱钩</span>创公司实体 — 注册公司，让生意成为独立实体 = 行业乘数生效的前提</li>
+      <li><span class="step-key">P 激情</span>激情要服务于目的 — 把「我喜欢研究工具」转化为「帮100万人省时间」</li>
+      <li><span class="step-key">E 教育</span>毕业后不停止学习 — 重点学财务知识：利率、税务、投资回报率</li>
+      <li><span class="step-key">R 道路</span>踏上快车道 — 效率工具知识付费→工具化产品→SaaS化，这条路就是你的</li>
+      <li><span class="step-key">C 控制</span>做鲨鱼不做孔雀鱼 — 🔴 你最弱一环。导流私域+建独立平台+多平台分散</li>
+      <li><span class="step-key">H 满足</span>满足别人需求 — 收集100个真实问题 = 100个产品灵感</li>
+      <li><span class="step-key">A 自动化</span>让时间和业务脱钩 — 每做一件重复的事就问：能不能自动化？</li>
+      <li><span class="step-key">R 复制</span>一门课跑通→复制到第二门、第三门、B站、YouTube</li>
+      <li><span class="step-key">G 成长</span>象棋多维度壮大，打造品牌 — 从做生意到做品牌</li>
+      <li><span class="step-key">E 退出</span>年净利150万×4倍乘数=600万 — 提前想好3年后：卖掉还是留着收被动收入？</li>
+      <li><span class="step-key">R 退休</span>里程碑让你保持油门 — 月入破万=庆祝；月入破5万=买效率工具；年净破百万=休长假</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ 9. 90-DAY PLAN ═══════════ -->
+<section>
+  <h2>九、90天逐周行动计划</h2>
+  <div class="section-desc">前4周夺权建私域，中间4周杂交优化，最后4周规模化放大。</div>
+
+  <div class="week-grid">
+    <div class="week-cell"><div class="week-num">Week 1</div><div class="week-goal">私域搭建</div><div class="week-act">建微信群/企业微信，设计自动回复引导流程，确定一句话引流文案</div></div>
+    <div class="week-cell"><div class="week-num">Week 2</div><div class="week-goal">导流启动</div><div class="week-act">每条笔记末尾加私域入口，目标：导流50人</div></div>
+    <div class="week-cell"><div class="week-num">Week 3</div><div class="week-goal">转化优化</div><div class="week-act">拆解TOP5笔记的标题/封面/打开率，A/B测试新版本</div></div>
+    <div class="week-cell"><div class="week-num">Week 4</div><div class="week-goal">首月复盘</div><div class="week-act">私域数据盘点（导流数/转化率/复购），确定下月OKR</div></div>
+    <div class="week-cell"><div class="week-num">Week 5</div><div class="week-goal">课程MVP</div><div class="week-act">做一节试听课扔出去，收集反馈，不做完美做验证</div></div>
+    <div class="week-cell"><div class="week-num">Week 6</div><div class="week-goal">交付自动化</div><div class="week-act">录播课程+自动化交付流程，减少人工答疑</div></div>
+    <div class="week-cell"><div class="week-num">Week 7</div><div class="week-goal">多平台播种</div><div class="week-act">内容同步到公众号/B站，一份内容多渠道分发</div></div>
+    <div class="week-cell"><div class="week-num">Week 8</div><div class="week-goal">中点复盘</div><div class="week-act">双月数据对比：收入/粉丝/私域/转化率各维度变化</div></div>
+    <div class="week-cell"><div class="week-num">Week 9</div><div class="week-goal">客单价提升</div><div class="week-act">设计高阶训练营产品线，客单价¥199→¥499</div></div>
+    <div class="week-cell"><div class="week-num">Week 10</div><div class="week-goal">工具化探索</div><div class="week-act">调研效率工具SaaS需求，收集私域用户的真实痛点</div></div>
+    <div class="week-cell"><div class="week-num">Week 11</div><div class="week-goal">规模化测试</div><div class="week-act">投流测试（小预算），验证获客成本和ROI</div></div>
+    <div class="week-cell"><div class="week-num">Week 12</div><div class="week-goal">90天终局复盘</div><div class="week-act">全景复盘：收入/资产/系统/团队，设定下半年目标</div></div>
+  </div>
+</section>
+
+<!-- ═══════════ 10. MILESTONES ═══════════ -->
+<section>
+  <h2>十、里程碑奖励体系</h2>
+  <div class="section-desc">德马科说每达到里程碑就奖励自己，保持激情油门不松。</div>
+
+  <div class="detail-card">
+    <div style="margin-bottom:8px">
+      <div class="mile-row"><div class="mile-icon">🎉</div><div class="mile-target">第一门课上线</div><div class="mile-reward">好好吃一顿</div></div>
+      <div class="mile-row"><div class="mile-icon">💰</div><div class="mile-target">月课程收入破¥1万</div><div class="mile-reward">买一个一直想要的效率工具</div></div>
+      <div class="mile-row"><div class="mile-icon">👥</div><div class="mile-target">私域用户破1000</div><div class="mile-reward">升级工作设备</div></div>
+      <div class="mile-row"><div class="mile-icon">📈</div><div class="mile-target">月净利破¥5万</div><div class="mile-reward">休3天假什么都不做</div></div>
+      <div class="mile-row"><div class="mile-icon">🏗️</div><div class="mile-target">建成独立交付平台</div><div class="mile-reward">换更好的工作环境</div></div>
+      <div class="mile-row"><div class="mile-icon">🏆</div><div class="mile-target">年净利破¥100万</div><div class="mile-reward">休两周长假（验证时间脱钩成果）</div></div>
+      <div class="mile-row"><div class="mile-icon">🚗</div><div class="mile-target">资产破¥1000万</div><div class="mile-reward">买那辆你一直想要的车 沪A·CC0161 升级</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONCLUSION ═══════════ -->
+<section>
+  <div class="conclusion-box">
+    <div class="big-quote">「建你自己的系统，别上别人的车。」</div>
+    <div class="quote-src">— MJ·德马科，《百万富翁快车道》</div>
+    <p style="margin-top:14px;font-size:14px;color:var(--gray-700)">小红书是辆好车，但从100个粉丝导到私域的那一刻<br><strong>你开始造自己的车了。</strong></p>
+    <p style="margin-top:10px;font-size:13px;color:var(--gray-500)">基于《百万富翁快车道》45章+2附录 · 2026年6月 · 洛基的诊断报告</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
